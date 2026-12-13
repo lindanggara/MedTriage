@@ -1,0 +1,26 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.env.*
+
+# Folder model & output eksperimen besar
+outputs_retrained_v2/
+outputs_indobert_v1/
+outputs_*/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.joblib
+
+# Folder arsip lokal
+_archive/
+
+# Frontend build & dependencies
+medtriage-dashboard/node_modules/
+medtriage-dashboard/dist/
+medtriage-dashboard/_archive/
