@@ -1,4 +1,4 @@
-import Logo from "./components/Logo";
+﻿import Logo from "./components/Logo";
 import React, { useState, useMemo, useEffect, Component } from "react";
 import LexiconBatchPanel from "./LexiconBatchPanel";
 import HeroScene from "./HeroScene.jsx";
@@ -275,7 +275,7 @@ function LandingPage({ go, evalData }) {
   ];
 
   return (
-    <div className={`min-h-screen ${BG} text-teal-950`}>
+    <div className={`min-h-screen overflow-x-hidden ${BG} text-teal-950`}>
       <Blobs />
       <header className="sticky top-0 z-30 border-b border-white/70 bg-white/70 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
@@ -471,7 +471,7 @@ function TriageTab({ apiOnline }) {
   const edit = (v) => { setText(v); setMasked(new Set()); };
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <ol className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-slate-700">
           {["Tulis keluhan", "Lihat prediksi dan saran poli", "Samarkan kata untuk menguji penjelasan"].map((s, i) => (
@@ -497,7 +497,7 @@ function TriageTab({ apiOnline }) {
               <span className="rounded-full bg-teal-100 px-2.5 py-0.5 text-[11px] font-medium text-teal-800">Indonesia / Inggris</span>
             </div>
             <textarea id="symptom" value={text} onChange={(e) => edit(e.target.value)} rows={5}
-              placeholder="Contoh: demam menggigil, nyeri perut, dan lemas sejak kemarin…"
+              placeholder="Contoh: demam menggigil, nyeri perut, dan lemas sejak kemarinâ€¦"
               className="mt-3 w-full resize-none rounded-2xl border-0 bg-white/85 p-3.5 text-sm leading-relaxed outline-none ring-1 ring-slate-300/80 focus:ring-2 focus:ring-teal-500" />
             <div className="mt-3 text-[11px] font-medium text-slate-700">Tambah gejala cepat</div>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -518,10 +518,10 @@ function TriageTab({ apiOnline }) {
             <div className="mt-2.5 flex flex-1 flex-col justify-between gap-1.5">
               {SAMPLE_CASES.map((s) => (
                 <button key={s.id} onClick={() => edit(s.text)}
-                  className={`w-full rounded-xl px-3.5 py-2.5 text-left text-xs transition ${
+                  className={`w-full min-w-0 rounded-xl px-3.5 py-2.5 text-left text-xs transition ${
                     text === s.text ? "bg-gradient-to-r from-teal-100/90 via-emerald-50/80 to-sky-100/70 text-teal-950 shadow-xs ring-1 ring-teal-400/80" : "bg-white/80 text-slate-800 ring-1 ring-white/90 hover:-translate-y-0.5 hover:border-teal-300/80 hover:bg-gradient-to-r hover:from-white hover:to-teal-50/70 hover:shadow-2xs hover:ring-teal-200/80 hover:shadow-xs"}`}>
                   <div className="font-medium">{s.label}</div>
-                  <div className="truncate text-[11px] text-slate-700">{s.text}</div>
+                  <div className="line-clamp-2 break-words text-[11px] leading-snug text-slate-700">{s.text}</div>
                 </button>
               ))}
             </div>
@@ -1161,12 +1161,12 @@ function PerformaTab({ evalData }) {
                               <div className="rounded-xl border border-white/90 bg-white/80 px-3 py-2 shadow-2xs">
                                 <dt className="font-semibold text-teal-950">Recall</dt>
                                 <dd className="mt-0.5 text-slate-700">
-                                  {d.hasRec ? fmt(d.recNum) : "n/a"} — makin tinggi makin sedikit kasus terlewat
+                                  {d.hasRec ? fmt(d.recNum) : "n/a"} â€” makin tinggi makin sedikit kasus terlewat
                                 </dd>
                               </div>
                               <div className="rounded-xl border border-white/90 bg-white/80 px-3 py-2 shadow-2xs">
                                 <dt className="font-semibold text-teal-950">F1</dt>
-                                <dd className="mt-0.5 text-slate-700">{fmt(d.f1Num)} — nilai 1,00 berarti sempurna</dd>
+                                <dd className="mt-0.5 text-slate-700">{fmt(d.f1Num)} â€” nilai 1,00 berarti sempurna</dd>
                               </div>
                             </dl>
                           </div>
@@ -1915,7 +1915,7 @@ function PanduanTab() {
       </div>
 
       {subTab === "penyakit" ? (
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           {/* Toolbar */}
           <div className="fc-ux-panel z-10 rounded-[26px] p-4 lg:sticky lg:top-2">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
@@ -2196,7 +2196,7 @@ function PanduanTab() {
           )}
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {systemStats.map((s) => (
               <div key={s.label} className="fc-ux-panel rounded-[22px] px-4 py-3">
@@ -2279,7 +2279,7 @@ function DashboardWorkspace({ initialTab, onBackToHome, evalData, apiOnline }) {
     : tab === "batch" ? "Uji dataset CSV / Excel dan kelola kamus normalisasi ID -> EN." : tab === "performa" ? "Hasil evaluasi DistilBERT dibanding baseline." : tab === "metodologi" ? "Alur riset, batasan, dan rencana lanjutan." : "Ringkasan konsep, cara membaca XAI & metrik, serta catatan belajar untuk diskusi.";
 
   return (
-    <div className={`min-h-screen ${BG} text-sm text-teal-950`}>
+    <div className={`min-h-screen overflow-x-hidden ${BG} text-sm text-teal-950`}>
       <Blobs />
       <aside className="fixed left-3 top-1/2 z-20 hidden -translate-y-1/2 flex-col gap-2 rounded-3xl bg-white/70 p-2 shadow-[0_14px_32px_-16px_rgba(15,95,92,.3)] ring-1 ring-white backdrop-blur-xl md:flex">
         <button onClick={onBackToHome} title="Beranda"
@@ -2295,7 +2295,7 @@ function DashboardWorkspace({ initialTab, onBackToHome, evalData, apiOnline }) {
         ))}
       </aside>
 
-      <main className="relative z-10 mx-auto max-w-7xl px-4 pb-24 pt-5 md:pb-8 md:pl-20 md:pr-6">
+      <main className="relative z-10 mx-auto max-w-7xl px-4 pb-28 pt-5 md:pb-8 md:pl-20 md:pr-6">
         <header className="mb-4 flex items-center justify-between gap-4">
           <div>
             <h1 className="text-xl font-semibold md:text-2xl">{title}</h1>
@@ -2316,7 +2316,7 @@ function DashboardWorkspace({ initialTab, onBackToHome, evalData, apiOnline }) {
         </div>
 </main>
 
-      <nav className="fixed inset-x-3 bottom-3 z-20 flex justify-around rounded-3xl bg-white/85 p-1.5 shadow-xl ring-1 ring-white backdrop-blur-xl md:hidden">
+      <nav className="fixed inset-x-2 bottom-2 z-20 flex items-center justify-between gap-0.5 overflow-x-auto rounded-2xl bg-white/90 p-1 shadow-xl ring-1 ring-white backdrop-blur-xl md:hidden">
         <button onClick={onBackToHome} className="flex flex-1 flex-col items-center gap-0.5 rounded-2xl py-1.5 text-[11px] text-teal-900">
           <ArrowLeft size={18} />Beranda
         </button>
@@ -2382,6 +2382,8 @@ export default function App() {
     </ErrorBoundary>
   );
 }
+
+
 
 
 

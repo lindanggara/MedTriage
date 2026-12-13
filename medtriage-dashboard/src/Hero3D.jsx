@@ -1,4 +1,4 @@
-import React, { Component, Suspense, useMemo, useRef } from "react";
+﻿import React, { Component, Suspense, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows, Environment, Float, Lightformer, RoundedBox, Sparkles, useTexture } from "@react-three/drei";
@@ -25,7 +25,7 @@ function Cross({ color = "#ffffff", size = 0.7, thick = 0.34, depth = 0.16 }) {
 }
 
 function Pic({ file, position, width, rotation = [0, 0, 0], paused, float = 0.3 }) {
-  const tex = useTexture(BASE + file, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; });
+  const tex = useTexture(BASE + file, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; });
   const aspect = tex.image ? tex.image.width / tex.image.height : 1;
   const w = width;
   const h = width / aspect;
@@ -54,7 +54,7 @@ function HeartBadge({ paused, position, base = 0.55 }) {
     s.bezierCurveTo(-0.55, 0.5, -0.2, 0.6, 0, 0.3);
     s.bezierCurveTo(0.2, 0.6, 0.55, 0.5, 0.55, 0.2);
     s.bezierCurveTo(0.55, -0.1, 0.1, -0.35, 0, -0.5);
-    const g = new THREE.ExtrudeGeometry(s, { depth: 0.3, bevelEnabled: true, bevelThickness: 0.18, bevelSize: 0.12, bevelSegments: 12, curveSegments: 40 });
+    const g = new THREE.ExtrudeGeometry(s, { depth: 0.3, bevelEnabled: true, bevelThickness: 0.18, bevelSize: 0.12, bevelSegments: 10, curveSegments: 32 });
     g.center();
     return g;
   }, []);
@@ -77,10 +77,10 @@ function Pill({ paused, position }) {
   return (
     <Float speed={paused ? 0 : 1.8} floatIntensity={0.4} rotationIntensity={0.3}>
       <group position={position} rotation={[0, 0.3, 0.9]} scale={0.7}>
-        <mesh position={[-0.3, 0, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.26, 0.26, 0.6, 40]} /><Clay color="#ffffff" /></mesh>
-        <mesh position={[-0.6, 0, 0]}><sphereGeometry args={[0.26, 40, 40]} /><Clay color="#ffffff" /></mesh>
-        <mesh position={[0.3, 0, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.26, 0.26, 0.6, 40]} /><Clay color="#f87171" /></mesh>
-        <mesh position={[0.6, 0, 0]}><sphereGeometry args={[0.26, 40, 40]} /><Clay color="#f87171" /></mesh>
+        <mesh position={[-0.3, 0, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.26, 0.26, 0.6, 32]} /><Clay color="#ffffff" /></mesh>
+        <mesh position={[-0.6, 0, 0]}><sphereGeometry args={[0.26, 32, 32]} /><Clay color="#ffffff" /></mesh>
+        <mesh position={[0.3, 0, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.26, 0.26, 0.6, 32]} /><Clay color="#f87171" /></mesh>
+        <mesh position={[0.6, 0, 0]}><sphereGeometry args={[0.26, 32, 32]} /><Clay color="#f87171" /></mesh>
       </group>
     </Float>
   );
@@ -96,8 +96,12 @@ function Plus({ position, color, size = 0.35, paused }) {
 
 function Scene({ paused }) {
   const root = useRef();
-  const { viewport } = useThree();
-  const fit = Math.min(1, viewport.width / 8.0, viewport.height / 6.0);
+  const { viewport, size } = useThree();
+  const isMobile = size.width < 640;
+  const fit = isMobile
+    ? Math.min(1.15, Math.max(0.75, viewport.width / 6.0))
+    : Math.min(1, viewport.width / 8.0, viewport.height / 6.0);
+
   useFrame((st) => {
     if (!root.current) return;
     const t = paused ? 0 : st.clock.elapsedTime;
@@ -106,9 +110,10 @@ function Scene({ paused }) {
     root.current.rotation.y += (ty - root.current.rotation.y) * 0.05;
     root.current.rotation.x += (tx - root.current.rotation.x) * 0.05;
   });
+
   return (
     <>
-      <Environment resolution={256} frames={1}>
+      <Environment resolution={128} frames={1}>
         <color attach="background" args={["#d9f3ee"]} />
         <Lightformer form="rect" intensity={1.6} position={[0, 5, 5]} scale={[10, 4, 1]} />
         <Lightformer form="rect" intensity={0.9} position={[-6, 1, 3]} rotation={[0, Math.PI / 2, 0]} scale={[6, 4, 1]} color="#a5f3fc" />
@@ -118,7 +123,7 @@ function Scene({ paused }) {
       <directionalLight position={[3, 6, 6]} intensity={1.0} />
       <group ref={root} scale={fit}>
         <mesh position={[0, 0, -1.6]}>
-          <circleGeometry args={[3.6, 64]} />
+          <circleGeometry args={[3.6, 48]} />
           <meshBasicMaterial color="#ccfbf1" transparent opacity={0.8} />
         </mesh>
         <Suspense fallback={null}>
@@ -130,8 +135,8 @@ function Scene({ paused }) {
         <Plus position={[-3.2, 1.3, 0.4]} color="#2dd4bf" size={0.3} paused={paused} />
         <Plus position={[0.9, 2.6, 0.4]} color="#fb7185" paused={paused} />
         <Plus position={[3.3, -2.0, 0.6]} color="#fbbf24" size={0.26} paused={paused} />
-        <Sparkles count={24} scale={[7, 5, 3]} size={4} speed={paused ? 0 : 0.4} color="#f59e0b" />
-        <ContactShadows position={[0, -2.5, 0]} opacity={0.22} scale={7} blur={2.8} far={3.5} color="#0f766e" />
+        <Sparkles count={isMobile ? 12 : 24} scale={[7, 5, 3]} size={4} speed={paused ? 0 : 0.4} color="#f59e0b" />
+        <ContactShadows position={[0, -2.5, 0]} frames={1} resolution={256} opacity={0.22} scale={7} blur={2.8} far={3.5} color="#0f766e" />
       </group>
     </>
   );
@@ -140,13 +145,13 @@ function Scene({ paused }) {
 export default function Hero3D({ paused = false, fallback = null }) {
   return (
     <WebGLBoundary fallback={fallback}>
-      <div className="h-[360px] w-full sm:h-[460px] lg:h-[520px]" aria-label="Ilustrasi 3D MedTriage ID" role="img">
+      <div className="h-[360px] w-full overflow-hidden rounded-3xl sm:h-[460px] lg:h-[520px]" aria-label="Ilustrasi 3D MedTriage ID" role="img">
         <Canvas
           flat
-          dpr={[1, 2]}
-          camera={{ position: [0, 1.6, 12.5], fov: 30 }}
+          dpr={[1, 1.5]}
+          camera={{ position: [0, 1.5, 11.8], fov: 31 }}
           frameloop={paused ? "demand" : "always"}
-          gl={{ alpha: true, antialias: true }}
+          gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
           onCreated={({ camera }) => camera.lookAt(0, 0.2, 0)}
         >
           <Scene paused={paused} />

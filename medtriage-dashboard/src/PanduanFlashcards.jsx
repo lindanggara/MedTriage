@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+﻿import { useMemo, useState } from "react";
 
 const POLI_STYLE = {
   default: "bg-emerald-100 text-emerald-800",
@@ -21,7 +21,7 @@ const f1Color = (f) =>
   f >= 0.9 ? "bg-emerald-500" : f >= 0.75 ? "bg-amber-400" : "bg-rose-400";
 
 const toList = (v) =>
-  Array.isArray(v) ? v : typeof v === "string" ? v.split(/[;\n•]/).map((x) => x.trim()).filter(Boolean) : [];
+  Array.isArray(v) ? v : typeof v === "string" ? v.split(/[;\nâ€¢]/).map((x) => x.trim()).filter(Boolean) : [];
 
 // Sesuaikan nama field di sini kalau data kamu beda
 const normalize = (c, i) => ({
@@ -76,7 +76,7 @@ function Card({ c, flipped, onFlip }) {
 
           <div className="mt-auto flex items-center justify-between border-t border-slate-200/70 pt-3 text-xs text-teal-700">
             <span className="text-slate-400">Gejala & Poli</span>
-            <span className="font-medium">Lihat saran ↻</span>
+            <span className="font-medium">Lihat saran â†»</span>
           </div>
         </div>
 
@@ -90,7 +90,7 @@ function Card({ c, flipped, onFlip }) {
           </ul>
 
           <div className="mt-3 rounded-2xl bg-rose-50 p-3 ring-1 ring-rose-100">
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-rose-600">⚠ Tanda bahaya</p>
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-rose-600">âš  Tanda bahaya</p>
             <ul className="mt-1 list-disc space-y-0.5 pl-4 text-sm text-rose-900">
               {(c.bahaya.length ? c.bahaya : ["Segera ke IGD jika memburuk."]).slice(0, 3).map((s) => <li key={s}>{s}</li>)}
             </ul>
@@ -98,7 +98,7 @@ function Card({ c, flipped, onFlip }) {
 
           <div className="mt-auto flex items-center justify-between pt-3 text-xs">
             <span className="text-slate-400">Bukan diagnosis medis</span>
-            <span className="font-medium text-teal-700">↻ Kembali</span>
+            <span className="font-medium text-teal-700">â†» Kembali</span>
           </div>
         </div>
       </button>
@@ -139,15 +139,15 @@ export default function PanduanFlashcards({ cards = [] }) {
       <div className="sticky top-2 z-10 space-y-3 rounded-3xl border border-white/70 bg-white/75 p-4 shadow-lg backdrop-blur-xl">
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative min-w-[220px] flex-1">
-            <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+            <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">ðŸ”</span>
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Cari penyakit, poli, atau gejala…"
+              placeholder="Cari penyakit, poli, atau gejalaâ€¦"
               className="w-full rounded-full border border-slate-200 bg-white/80 py-2.5 pl-11 pr-10 text-sm outline-none transition focus:border-teal-400 focus:ring-2 focus:ring-teal-200"
             />
             {q && (
-              <button onClick={() => setQ("")} aria-label="Hapus pencarian" className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">✕</button>
+              <button onClick={() => setQ("")} aria-label="Hapus pencarian" className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">âœ•</button>
             )}
           </div>
 
@@ -156,7 +156,7 @@ export default function PanduanFlashcards({ cards = [] }) {
             onChange={(e) => setSort(e.target.value)}
             className="rounded-full border border-slate-200 bg-white/80 px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-200"
           >
-            <option value="nama">Urut: Nama A–Z</option>
+            <option value="nama">Urut: Nama Aâ€“Z</option>
             <option value="f1">Urut: F1 tertinggi</option>
           </select>
 
