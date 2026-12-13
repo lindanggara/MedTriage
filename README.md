@@ -1,8 +1,8 @@
 # MedTriage ID 🩺
 
-**MedTriage ID** adalah sistem bantu triase awal berbasis *Clinical NLP* dan *Explainable AI (XAI)* yang dirancang untuk mengklasifikasikan **24 kelas kondisi penyakit** dari deskripsi gejala pasien dalam bahasa Indonesia maupun bahasa Inggris. Selain memberikan prediksi kelas teratas beserta tingkat keyakinannya, sistem ini juga menyediakan visualisasi kontribusi kata (*token attribution*), simulasi *masking* bertahap (`Top-1` hingga `Top-3`), evaluasi keandalan penjelasan (*XAI Faithfulness*), serta antarmuka *web dashboard* interaktif.
+**MedTriage ID** adalah sistem bantu triase awal berbasis *Clinical NLP* dan *Explainable AI (XAI)* untuk mengklasifikasikan **24 kelas kondisi penyakit** dari deskripsi gejala pasien dalam bahasa Indonesia maupun bahasa Inggris. Selain menampilkan prediksi kelas teratas dan skor keyakinannya, sistem ini menyediakan visualisasi kontribusi kata (*token attribution*), simulasi *masking* bertahap (`Top-1` hingga `Top-3`), evaluasi keandalan penjelasan (*XAI Faithfulness*), serta *web dashboard* interaktif berbasis React + Vite + Tailwind CSS.
 
-> **Disclaimer Medis & Akademik:** Aplikasi, model, dan antarmuka **MedTriage ID** dibuat untuk tujuan **alat bantu triase awal, edukasi, dan eksplorasi riset**. Hasil prediksi maupun sorotan kata dari model **bukan merupakan diagnosis medis final** dan tidak menggantikan pemeriksaan atau konsultasi langsung dengan dokter maupun tenaga kesehatan profesional.
+> **Disclaimer Medis & Akademik:** Aplikasi, model, dan antarmuka **MedTriage ID** ditujukan sebagai **alat bantu triase awal, edukasi, dan eksplorasi riset**. Hasil prediksi maupun sorotan kata dari model **bukan merupakan diagnosis medis final** dan tidak menggantikan pemeriksaan atau konsultasi langsung dengan dokter maupun tenaga kesehatan profesional.
 
 ---
 
@@ -13,66 +13,59 @@
 - [Ringkasan Performa & Evaluasi](#ringkasan-performa--evaluasi)
 - [Penjelasan Metrik XAI Faithfulness](#penjelasan-metrik-xai-faithfulness)
 - [Daftar 24 Kelas Penyakit](#daftar-24-kelas-penyakit)
-- [Struktur Direktori Lengkap](#struktur-direktori-lengkap)
+- [Struktur Direktori](#struktur-direktori)
 - [Panduan Instalasi & Menjalankan Proyek](#panduan-instalasi--menjalankan-proyek)
 - [Detail Skrip, Dataset & Artefak](#detail-skrip-dataset--artefak)
-- [Batasan Model & Arah Pengembangan](#batasan--arah-pengembangan)
+- [Batasan Model & Arah Pengembangan](#batasan-model--arah-pengembangan)
 
 ---
 
 ## Gambaran Umum & Fitur Utama
 
-1. **Klasifikasi Multi-Kelas 24 Kondisi Penyakit:** Memproses teks keluhan/gejala dan memetakkannya ke salah satu dari 24 label kondisi medis.
-2. **Dukungan Bahasa Indonesia & Inggris:** Menormalisasi istilah gejala berbahasa Indonesia melalui kamus pemetaan (`lexicon_id_en.json`) agar dapat diproses secara konsisten oleh model.
-3. **Explainable AI (XAI) & Token Attribution:** Menampilkan kontribusi tiap token terhadap keputusan model, termasuk contoh kasus penting seperti kontribusi token kunci (`+0,89`) serta simulasi *masking* `Top-1` sampai `Top-3` untuk memverifikasi perubahan keyakinan model secara bertahap.
-4. **Evaluasi XAI Faithfulness:** Mengukur seberapa andal penjelasan token menggunakan metrik kuantitatif **Comprehensiveness** dan **Sufficiency**.
-5. **Web Dashboard Responsif (`medtriage-dashboard`):** Antarmuka berbasis React + Vite + Tailwind CSS dengan navigasi *sidebar* dan *header* yang sudah disesuaikan agar nyaman diakses di layar *desktop* maupun perangkat *mobile*.
-6. **Aset Visual Infografis:** Skrip khusus (`make_cm_infografis.py`) untuk menghasilkan *Confusion Matrix* beresolusi tinggi (`300 DPI`, latar transparan) yang siap dipakai pada infografis maupun poster.
+- **Klasifikasi Multi-Kelas 24 Penyakit:** Memproses teks keluhan/gejala dan memprediksi distribusi probabilitas ke 24 kelas kondisi medis.
+- **Dukungan Bahasa Indonesia & Inggris:** Menormalisasi istilah gejala berbahasa Indonesia melalui kamus pemetaan (`lexicon_id_en.json`) agar dapat diproses secara konsisten.
+- **Explainable AI (XAI) & Token Attribution:** Menampilkan kontribusi token terhadap keputusan model serta simulasi *masking* bertahap (`Top-1` sampai `Top-3`) untuk mengamati perubahan keyakinan model.
+- **Evaluasi XAI Faithfulness:** Mengukur keandalan penjelasan token menggunakan metrik kuantitatif **Comprehensiveness** dan **Sufficiency**.
+- **Web Dashboard Responsif (`medtriage-dashboard`):** Antarmuka React + Vite + Tailwind CSS dengan tata letak untuk desktop maupun perangkat mobile, termasuk dukungan akses tunnel seperti `ngrok` melalui konfigurasi `server.allowedHosts`.
+- **Aset Visual Infografis:** Skrip `make_cm_infografis.py` untuk membuat *Confusion Matrix* 300 DPI berlatar transparan untuk kebutuhan infografis atau publikasi.
 
 ---
 
 ## Arsitektur Sistem & Alur Kerja
 
-Secara garis besar, alur pemrosesan pada **MedTriage ID** berjalan melalui tahapan berikut:
-
-1. **Input Gejala Pengguna:** Pengguna memasukkan deskripsi gejala (dalam bahasa Indonesia atau bahasa Inggris) melalui *dashboard* atau antarmuka pengujian.
-2. **Normalisasi & Pra-pemrosesan Teks:** Istilah gejala berbahasa Indonesia dinormalisasi menggunakan `lexicon_id_en.json` dan disiapkan sesuai format *tokenizer* model *transformer*.
-3. **Inferensi Model (`retrained_v2`):** Model hasil pelatihan ulang (`outputs_retrained_v2`) menghitung distribusi probabilitas untuk 24 kelas penyakit dan menentukan prediksi utama.
-4. **Analisis XAI & Verifikasi Bertahap:** Sistem mengekstrak bobot/kontribusi token serta memungkinkan pengujian efek *masking* token teratas (`Top-1` s/d `Top-3`) untuk melihat stabilitas dan keandalan prediksi.
-5. **Penyajian Hasil di Dashboard:** Hasil prediksi, skor kepercayaan, visualisasi token, dan metrik evaluasi ditampilkan ke pengguna secara terstruktur.
+1. **Input Gejala:** Pengguna memasukkan deskripsi gejala (bahasa Indonesia atau Inggris) pada dashboard atau antarmuka pengujian.
+2. **Normalisasi & Pra-pemrosesan:** Istilah gejala bahasa Indonesia dinormalisasi menggunakan `lexicon_id_en.json` dan disiapkan sesuai format tokenizer model.
+3. **Inferensi Model (`outputs_retrained_v2`):** Model hasil pelatihan ulang menghitung probabilitas 24 kelas penyakit dan menentukan kelas teratas.
+4. **Analisis XAI & Masking Bertahap:** Sistem mengekstrak kontribusi token dan menguji efek *masking* token teratas (`Top-1` hingga `Top-3`) terhadap stabilitas prediksi.
+5. **Visualisasi Dashboard:** Skor kepercayaan, peringkat kelas, kontribusi token, dan metrik evaluasi ditampilkan pada antarmuka web.
 
 ---
 
 ## Ringkasan Performa & Evaluasi
 
-Berikut rangkuman hasil evaluasi model pada eksperimen utama di repositori ini:
-
-| Metrik | Nilai | Keterangan & Konteks Evaluasi |
+| Metrik | Nilai | Konteks Evaluasi |
 | :--- | :---: | :--- |
 | **Akurasi Batch ID (`retrained_v2`)** | **62,50%** | Evaluasi uji batch 24 kelas bahasa Indonesia (`uji_batch_id_24kelas.csv`) |
-| **Selisih vs. IndoBERT v1** | **+25,00 poin** | Peningkatan `retrained_v2` dibandingkan *baseline* `outputs_indobert_v1` |
-| **Macro F1 (Validasi EN)** | **0,9830** | Performa generalisasi pada set validasi bahasa Inggris |
-| **XAI Comprehensiveness** | **0,3521** | Rata-rata penurunan keyakinan prediksi ketika token penting dihilangkan |
-| **XAI Sufficiency** | **0,5090** | Kemampuan token kunci/sisa mempertahankan prediksi awal model |
+| **Selisih vs. IndoBERT v1** | **+25,00 poin** | Peningkatan `retrained_v2` dibanding baseline `outputs_indobert_v1` |
+| **Macro F1 (Validasi EN)** | **0,9830** | Performa pada set validasi bahasa Inggris |
+| **XAI Comprehensiveness** | **0,3521** | Rata-rata penurunan keyakinan saat token penting dihilangkan |
+| **XAI Sufficiency** | **0,5090** | Kemampuan token kunci mempertahankan prediksi awal model |
 
-### Catatan Interpretasi Evaluasi
-- **Gap Performa Bahasa Inggris vs. Indonesia:** Skor **Macro F1 0,9830** pada validasi bahasa Inggris menunjukkan model mampu mengenali pola gejala pada data berbahasa Inggris dengan sangat baik, sementara akurasi **62,50%** pada uji batch bahasa Indonesia (+25,00 poin di atas IndoBERT v1) memperlihatkan kemajuan signifikan sekaligus ruang perbaikan pada konteks bahasa Indonesia.
-- **Diagnostik Confusion Matrix:** Matriks konfusi 24 kelas membantu mengidentifikasi pasangan penyakit dengan kemiripan gejala yang sering saling tertukar, sehingga menjadi dasar perbaikan data latih dan kamus istilah.
+### Catatan Interpretasi
+
+- **Perbedaan Bahasa Inggris vs. Indonesia:** Skor **Macro F1 0,9830** pada validasi bahasa Inggris menunjukkan performa yang kuat pada data berbahasa Inggris, sementara akurasi **62,50%** pada uji batch bahasa Indonesia (+25,00 poin dibanding `outputs_indobert_v1`) menunjukkan peningkatan sekaligus ruang perbaikan pada konteks klinis berbahasa Indonesia.
+- **Diagnostik Confusion Matrix:** Visualisasi matriks konfusi 24 kelas membantu memetakan pasangan kondisi dengan gejala beririsan yang rawan tertukar untuk perbaikan data dan kamus.
 
 ---
 
 ## Penjelasan Metrik XAI Faithfulness
 
-Untuk memastikan penjelasan kata yang ditampilkan bukan sekadar hiasan visual, keandalannya diuji melalui dua metrik utama:
-
-- **Comprehensiveness (`0,3521`):** Mengukur seberapa besar keyakinan model turun saat token-token yang dianggap paling berpengaruh dihapus dari input. Nilai yang positif menunjukkan penghapusan token kunci berdampak nyata pada penurunan keyakinan prediksi.
-- **Sufficiency (`0,5090`):** Mengukur sejauh mana subset token penting saja sudah cukup bagi model untuk mempertahankan keputusan prediksinya. Kombinasi nilai *Comprehensiveness* (`0,3521`) dan *Sufficiency* (`0,5090`) mengindikasikan penjelasan sudah cukup andal, namun masih memiliki ruang optimasi lebih lanjut.
+- **Comprehensiveness (`0,3521`):** Mengukur penurunan keyakinan prediksi model ketika token paling berpengaruh dihapus dari input. Nilai positif menunjukkan penghapusan token kunci berdampak pada turunnya keyakinan model.
+- **Sufficiency (`0,5090`):** Mengukur sejauh mana subset token penting saja cukup bagi model untuk mempertahankan prediksi awal. Kedua nilai ini dapat digunakan untuk mengevaluasi kualitas penjelasan dan mengidentifikasi ruang perbaikan.
 
 ---
 
 ## Daftar 24 Kelas Penyakit
-
-Model mengklasifikasikan deskripsi gejala ke dalam **24 kelas kondisi penyakit** berikut:
 
 1. `Acne`
 2. `Arthritis`
@@ -101,32 +94,31 @@ Model mengklasifikasikan deskripsi gejala ke dalam **24 kelas kondisi penyakit**
 
 ---
 
-## Struktur Direktori Lengkap
+## Struktur Direktori
 
 ```text
-D:\Remed
+.
 ├── medtriage-dashboard/              # Aplikasi frontend React + Vite + Tailwind CSS
-│   ├── public/                       # Aset statis publik (termasuk confusion_matrix.png)
-│   └── src/                          # Komponen UI, logo, dan halaman dashboard
-├── outputs_retrained_v2/             # Checkpoint, konfigurasi, dan artefak model retrained_v2
+│   ├── public/                       # Aset statis publik
+│   └── src/                          # Komponen UI dan halaman dashboard
+├── outputs_retrained_v2/             # Checkpoint dan artefak model retrained_v2
 ├── outputs_indobert_v1/              # Checkpoint dan artefak model baseline IndoBERT v1
-├── _archive/                         # Arsip eksperimen lama, log, dan backup skrip/file
-├── __pycache__/                      # Cache bytecode Python
+├── _archive/                         # Arsip eksperimen lama dan file cadangan
 ├── .gitignore                        # Aturan file/folder yang diabaikan Git
-├── api_server.py                     # Backend API server untuk inferensi model & analisis XAI
+├── api_server.py                     # Server API backend untuk inferensi & analisis XAI
 ├── app.py                            # Aplikasi / antarmuka Python pendukung
-├── export_react_model.py             # Skrip ekspor data/konfigurasi untuk dashboard React
+├── export_react_model.py              # Skrip ekspor artefak/data untuk dashboard React
 ├── fetch_kaggle.py                   # Skrip pengunduhan dataset dari Kaggle
-├── make_dataset.py                   # Skrip pembuatan, pembersihan, dan pembagian dataset
-├── make_cm_infografis.py             # Skrip generator Confusion Matrix untuk kebutuhan infografis
-├── retrain_medtriage.py              # Skrip pelatihan ulang model (menghasilkan retrained_v2)
-├── train.py                          # Skrip pelatihan awal model
-├── xai_faithfulness_eval.py          # Skrip evaluasi Comprehensiveness & Sufficiency
-├── lexicon_id_en.json                # Kamus pemetaan istilah gejala bahasa Indonesia ke Inggris
-├── Symptom2Disease.csv               # Dataset utama berisi teks gejala dan 24 label penyakit
-├── uji_batch_id_24kelas.csv          # Data uji batch berbahasa Indonesia untuk 24 kelas
-├── confusion_matrix_infografis.png   # Gambar Confusion Matrix resolusi tinggi (300 DPI)
-└── requirements.txt                  # Daftar dependensi pustaka Python
+├── make_dataset.py                   # Skrip pembuatan dan pembagian dataset
+├── make_cm_infografis.py              # Skrip generator Confusion Matrix infografis (300 DPI)
+├── retrain_medtriage.py               # Skrip pelatihan ulang model (retrained_v2)
+├── train.py                           # Skrip pelatihan awal model
+├── xai_faithfulness_eval.py            # Skrip evaluasi Comprehensiveness & Sufficiency
+├── lexicon_id_en.json                 # Kamus pemetaan istilah gejala bahasa Indonesia ke Inggris
+├── Symptom2Disease.csv                # Dataset deskripsi gejala dan 24 label penyakit
+├── uji_batch_id_24kelas.csv           # Data uji batch bahasa Indonesia untuk 24 kelas
+├── confusion_matrix_infografis.png    # Gambar Confusion Matrix resolusi tinggi (300 DPI)
+└── requirements.txt                   # Daftar dependensi Python
 ```
 
 ---
@@ -134,57 +126,61 @@ D:\Remed
 ## Panduan Instalasi & Menjalankan Proyek
 
 ### 1. Menyiapkan Environment Python
-Buka PowerShell, arahkan ke direktori proyek, aktifkan *virtual environment* `.venv`, lalu pasang dependensi:
+
+Buat dan aktifkan *virtual environment*, lalu pasang dependensi dari `requirements.txt`:
 
 ```powershell
-Set-Location "D:\Remed"
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
 ### 2. Menjalankan Backend API Server
-Jalankan `api_server.py` agar *frontend* dapat mengirim permintaan prediksi dan mengambil hasil analisis XAI:
+
+Jalankan `api_server.py` agar dashboard dapat mengakses layanan inferensi dan analisis XAI:
 
 ```powershell
-Set-Location "D:\Remed"
 .\.venv\Scripts\Activate.ps1
 python api_server.py
 ```
 
 ### 3. Menjalankan Web Dashboard (`medtriage-dashboard`)
-Buka terminal baru, masuk ke folder `medtriage-dashboard`, instal paket Node.js (jika belum), dan jalankan server pengembangan:
+
+Pada terminal terpisah, masuk ke direktori `medtriage-dashboard`, pasang dependensi Node.js, dan jalankan server pengembangan:
 
 ```powershell
-Set-Location "D:\Remed\medtriage-dashboard"
+Set-Location "medtriage-dashboard"
 npm install
 npm run dev
 ```
 
-*(Untuk membuat build produksi statis, jalankan `npm run build` di dalam folder `medtriage-dashboard`.)*
+Untuk build produksi, jalankan `npm run build` di dalam folder `medtriage-dashboard`. Jika mengakses lewat tunnel seperti `ngrok`, pastikan host terkait sudah ditambahkan pada `server.allowedHosts` di `vite.config.js`.
 
 ---
 
 ## Detail Skrip, Dataset & Artefak
 
-### Skrip Utama
-- `fetch_kaggle.py`: Mengambil dataset sumber dari Kaggle ke lingkungan kerja lokal.
-- `make_dataset.py`: Menyiapkan dan menyusun dataset pelatihan/evaluasi dari `Symptom2Disease.csv`.
+### Skrip
+
+- `fetch_kaggle.py`: Mengunduh dataset sumber dari Kaggle ke direktori kerja.
+- `make_dataset.py`: Menyiapkan dan membagi dataset dari `Symptom2Disease.csv`.
 - `train.py`: Menjalankan pelatihan awal model klasifikasi gejala.
-- `retrain_medtriage.py`: Melakukan *retraining* untuk menghasilkan model `outputs_retrained_v2`.
-- `xai_faithfulness_eval.py`: Mengevaluasi kualitas penjelasan token melalui metrik *Comprehensiveness* dan *Sufficiency*.
-- `export_react_model.py`: Menyiapkan/mengekspor data atau artefak pendukung agar mudah dikonsumsi oleh *dashboard* React.
-- `make_cm_infografis.py`: Membuat visualisasi *Confusion Matrix* 24 kelas dengan *layout* rapi, latar transparan, dan resolusi `300 DPI` (`confusion_matrix_infografis.png`).
-- `api_server.py` & `app.py`: Menyediakan layanan inferensi dan antarmuka/endpoint pengujian model.
+- `retrain_medtriage.py`: Melatih ulang model untuk menghasilkan artefak `outputs_retrained_v2`.
+- `xai_faithfulness_eval.py`: Menghitung skor *Comprehensiveness* dan *Sufficiency*.
+- `export_react_model.py`: Menyiapkan atau mengekspor data dan artefak pendukung untuk dashboard React.
+- `make_cm_infografis.py`: Menghasilkan *Confusion Matrix* 24 kelas (300 DPI, latar transparan) ke `confusion_matrix_infografis.png`.
+- `api_server.py` dan `app.py`: Menyediakan endpoint API inferensi/XAI serta antarmuka atau utilitas Python pendukung.
 
 ### Dataset & Kamus
-- `Symptom2Disease.csv`: Kumpulan data utama deskripsi gejala yang terpetakan ke 24 kelas kondisi penyakit.
-- `uji_batch_id_24kelas.csv`: Kumpulan kasus uji berbahasa Indonesia yang mencakup 24 kelas untuk menguji performa lintas bahasa.
-- `lexicon_id_en.json`: Kamus normalisasi kosakata/istilah gejala dari bahasa Indonesia ke bahasa Inggris.
+
+- `Symptom2Disease.csv`: Dataset teks gejala dan 24 label kondisi penyakit.
+- `uji_batch_id_24kelas.csv`: Kasus uji batch berbahasa Indonesia mencakup 24 kelas.
+- `lexicon_id_en.json`: Kamus pemetaan istilah gejala bahasa Indonesia ke bahasa Inggris.
 
 ---
 
-## Batasan & Arah Pengembangan
+## Batasan Model & Arah Pengembangan
 
-1. **Normalisasi Kamus Bersifat Literal:** Pemetaan istilah melalui `lexicon_id_en.json` masih bekerja secara literal/leksikal, sehingga nuansa konteks kalimat, variasi bahasa sehari-hari, atau idiom klinis lokal tertentu belum sepenuhnya tertangkap.
-2. **Pengembangan Korpus Klinis Bahasa Indonesia Asli:** Diperlukan penyusunan korpus klinis berbahasa Indonesia yang lebih kaya dan autentik (bukan sekadar padanan kamus literal) agar pemahaman gejala lokal, akurasi klasifikasi pada data bahasa Indonesia, serta keandalan XAI semakin meningkat.
-3. **Penyempurnaan Pemisahan Kondisi Beririsan:** Kelas penyakit dengan kemiripan manifestasi klinis masih berpotensi saling tertukar pada sebagian kasus, sehingga perlu pengayaan contoh kasus pembeda (*hard negatives*) pada iterasi data berikutnya.
+1. **Normalisasi Kamus Bersifat Leksikal:** Pemetaan melalui `lexicon_id_en.json` masih berbasis padanan istilah sehingga nuansa kalimat, bahasa sehari-hari, atau istilah klinis lokal tertentu belum seluruhnya tertangkap.
+2. **Pengembangan Korpus Klinis Bahasa Indonesia Asli:** Penyusunan data latih dan uji berbahasa Indonesia yang lebih kaya dan autentik diperlukan untuk meningkatkan akurasi lintas bahasa serta kualitas penjelasan XAI.
+3. **Pemisahan Kondisi dengan Gejala Beririsan:** Penyakit dengan kemiripan gejala berpotensi saling tertukar pada kasus tertentu, sehingga penambahan contoh kasus pembeda (*hard negatives*) menjadi arah pengembangan berikutnya.
