@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+﻿import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BookOpen, Download, FileSpreadsheet, Plus, RefreshCw, Search, Trash2, Upload, X } from "lucide-react";
 
 const API_BASE = "http://127.0.0.1:8000";
@@ -375,7 +375,7 @@ export default function LexiconBatchPanel({ onLexiconUpdated, artworkComponent: 
                     </button>
                   </div>
                   <div className="max-h-[300px] min-h-0 flex-1 overflow-auto rounded-2xl border border-white/90 bg-white/75 shadow-2xs ring-1 ring-teal-900/10">
-                    <table className="w-full border-collapse text-left text-[11.5px]">
+                    <table className="w-full min-w-[420px] border-collapse text-left text-[11.5px]">
                       <thead className="sticky top-0 z-10 bg-gradient-to-r from-teal-50/95 via-emerald-50/90 to-sky-50/95 text-teal-950 backdrop-blur-xs">
                         <tr>
                           <th className="px-2.5 py-2 font-semibold">#</th>
@@ -483,7 +483,7 @@ export default function LexiconBatchPanel({ onLexiconUpdated, artworkComponent: 
           </div>
 
           <div className="mt-3 max-h-[340px] min-h-[220px] flex-1 overflow-auto rounded-xl ring-1 ring-teal-900/10">
-            <table className="w-full border-collapse text-left text-[11.5px]">
+            <table className="w-full min-w-[420px] border-collapse text-left text-[11.5px]">
               <thead className="sticky top-0 z-10 bg-gradient-to-r from-teal-50/95 via-emerald-50/90 to-sky-50/95 text-teal-950 backdrop-blur-xs">
                 <tr>
                   <th className="px-2.5 py-2 font-semibold">ID / Slang</th>

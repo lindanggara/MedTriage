@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { BarChart3, ShieldAlert, Sparkles } from "lucide-react";
 
 export default function MetodologiTab() {
@@ -27,7 +27,7 @@ export default function MetodologiTab() {
             Pipeline 5 tahap
           </h2>
           <p className="mt-0.5 text-sm text-slate-600">
-            Dari data mentah sampai uji keterjelasan model.
+            Alur pemrosesan teks medis (Clinical NLP) hingga uji faithfulness model.
           </p>
         </div>
 
@@ -145,7 +145,7 @@ export default function MetodologiTab() {
           <div className="flex items-start gap-3">
             <span className={stepBadge}>5</span>
             <div className="min-w-0 flex-1">
-              <h3 className="text-sm font-semibold text-teal-950">Uji faithfulness Top-k</h3>
+              <h3 className="text-sm font-semibold text-teal-950">Explainable AI: Uji faithfulness Top-k</h3>
               <p className="mt-1 text-sm leading-relaxed text-slate-700">
                 Evaluasi top-2 token pada uji batch 24 kelas.
               </p>

@@ -1,3 +1,4 @@
+import Logo from "./components/Logo";
 import React, { useState, useMemo, useEffect, Component } from "react";
 import LexiconBatchPanel from "./LexiconBatchPanel";
 import HeroScene from "./HeroScene.jsx";
@@ -278,11 +279,9 @@ function LandingPage({ go, evalData }) {
       <Blobs />
       <header className="sticky top-0 z-30 border-b border-white/70 bg-white/70 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-teal-500 to-emerald-300 text-white shadow-md shadow-teal-400/40">
-              <Activity size={18} />
-            </span>
-            <span className="text-lg font-semibold">MedTriage <span className="text-teal-600">ID</span></span>
+          <div className="flex items-center">
+            <div className="hidden sm:block"><Logo size={44} /></div>
+            <div className="sm:hidden"><Logo size={36} showText={false} /></div>
           </div>
           <nav className="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
             {links.map(([l, t]) => (
@@ -294,7 +293,7 @@ function LandingPage({ go, evalData }) {
             ))}
           </nav>
           <button onClick={() => go("cek-gejala")}
-            className="flex items-center gap-2 rounded-full bg-white/85 px-4 py-2 text-sm font-medium shadow-sm ring-1 ring-white transition hover:bg-white">
+            className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/85 px-3.5 py-2 text-xs sm:text-sm sm:gap-2 sm:px-4 font-medium shadow-sm ring-1 ring-white transition hover:bg-white">
             <LayoutDashboard size={15} /> Masuk dashboard
           </button>
         </div>
@@ -2302,8 +2301,8 @@ function DashboardWorkspace({ initialTab, onBackToHome, evalData, apiOnline }) {
             <h1 className="text-xl font-semibold md:text-2xl">{title}</h1>
             <p className="text-xs text-slate-700">{sub}</p>
           </div>
-          <span className="hidden items-center gap-2 rounded-full bg-white/80 px-3.5 py-1.5 text-xs font-medium ring-1 ring-white sm:flex">
-            <Activity size={14} className="text-teal-600" /> MedTriage ID
+          <span className="hidden items-center rounded-full bg-white/80 py-1 pl-2.5 pr-4 ring-1 ring-white sm:flex">
+            <Logo size={32} />
           </span>
         </header>
 
@@ -2323,7 +2322,7 @@ function DashboardWorkspace({ initialTab, onBackToHome, evalData, apiOnline }) {
         </button>
         {NAV.map(([id, label, Icon]) => (
           <button key={id} onClick={() => setTab(id)}
-            className={`flex flex-1 flex-col items-center gap-0.5 rounded-2xl py-1.5 text-[11px] ${tab === id ? "bg-teal-500 text-white" : "text-teal-900"}`}>
+            className={`flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-2xl px-1 py-1.5 text-[10px] sm:text-[11px] ${tab === id ? "bg-teal-500 text-white" : "text-teal-900"}`}>
             <Icon size={18} />{label}
           </button>
         ))}

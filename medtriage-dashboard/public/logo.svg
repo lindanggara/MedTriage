@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 88" width="352" height="88" role="img" aria-label="MedTriage ID">
+  <style>@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&amp;display=swap');
+    text { font-family: Poppins, 'Segoe UI', Arial, sans-serif; }</style>
+  <defs>
+    <linearGradient id="mt-badge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14b8a6"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <g transform="scale(0.64)">
+  <defs>
+    <linearGradient id="mt-lip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e7490"/>
+      <stop offset="1" stop-color="#134e4a"/>
+    </linearGradient>
+    <linearGradient id="mt-tile" x1="16" y1="8" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#34d8c4"/>
+      <stop offset="0.5" stop-color="#0d9488"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="mt-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="mt-gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mt-plus" x1="30" y1="26" x2="98" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.12"/>
+    </linearGradient>
+    <clipPath id="mt-clip"><rect x="12" y="8" width="104" height="104" rx="32"/></clipPath>
+    <filter id="mt-blur" x="-30%" y="-300%" width="160%" height="700%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="mt-glow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#053b46" flood-opacity="0.45"/></filter>
+  </defs>
+
+  <ellipse cx="64" cy="127" rx="40" ry="4.5" fill="#0f766e" opacity="0.35" filter="url(#mt-blur)"/>
+  <rect x="12" y="16" width="104" height="104" rx="32" fill="url(#mt-lip)"/>
+  <rect x="12" y="8" width="104" height="104" rx="32" fill="url(#mt-tile)"/>
+  <ellipse cx="64" cy="14" rx="62" ry="44" fill="url(#mt-gloss)" clip-path="url(#mt-clip)"/>
+  <rect x="13" y="9" width="102" height="102" rx="31" fill="none" stroke="url(#mt-rim)" stroke-width="2"/>
+
+  <path fill="url(#mt-plus)" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2" stroke-linejoin="round"
+        d="M61 26H67A10 10 0 0 1 77 36V41A6 6 0 0 0 83 47H88A10 10 0 0 1 98 57V63A10 10 0 0 1 88 73H83A6 6 0 0 0 77 79V84A10 10 0 0 1 67 94H61A10 10 0 0 1 51 84V79A6 6 0 0 0 45 73H40A10 10 0 0 1 30 63V57A10 10 0 0 1 40 47H45A6 6 0 0 0 51 41V36A10 10 0 0 1 61 26Z"/>
+
+  <g filter="url(#mt-glow)">
+    <path d="M22 62H42C48 62 50 34 57 34C65 34 64 90 72 90C78 90 79 62 85 62H104" fill="none" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <circle cx="104" cy="62" r="5.5" fill="#fbbf24" stroke="#ffffff" stroke-width="2.5"/>
+</g>
+  <text x="94" y="47" font-size="36" font-weight="700" fill="#0b3f3c" textLength="196" lengthAdjust="spacingAndGlyphs">MedTriage</text>
+  <rect x="302" y="17" width="48" height="34" rx="10" fill="url(#mt-badge)"/>
+  <text x="326" y="41" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle" textLength="24" lengthAdjust="spacingAndGlyphs">ID</text>
+  <text x="95" y="72" font-size="15" font-weight="500" fill="#52706d" textLength="196" lengthAdjust="spacingAndGlyphs">Skrining awal &amp; triase poli</text>
+</svg>
